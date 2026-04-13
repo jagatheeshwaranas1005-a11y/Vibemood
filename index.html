@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe mood | Interactive Hall Lighting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe & Gifshot CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gifshot@0.3.2/build/gifshot.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Main Interaction Canvas -->
+        <div class="canvas-container">
+            <canvas id="lighting-canvas"></canvas>
+            
+            <!-- Hand Tracking Overlay (Hidden but active) -->
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="tracking-overlay"></canvas>
+        </div>
+
+        <!-- Premium UI Sidebar -->
+        <aside id="controls">
+            <header>
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <h1>Vibe mood</h1>
+                </div>
+                <p class="subtitle">Interactive Architectural Lighting</p>
+            </header>
+
+            <div class="status-panel">
+                <div id="hand-status" class="status-item">
+                    <span class="indicator red"></span>
+                    <span class="label">Detection Offline</span>
+                </div>
+            </div>
+
+            <section class="controls-group">
+                <h3>Lighting Parameters</h3>
+                <div class="control-item">
+                    <label>Pillar Brightness</label>
+                    <div class="visualizer-bar"><div id="pillar-bar" style="width: 0%"></div></div>
+                    <small>Controlled by Right Hand height</small>
+                </div>
+                <div class="control-item">
+                    <label>Wall Color Hue</label>
+                    <div class="visualizer-bar hue-bg"><div id="wall-marker" style="left: 0%"></div></div>
+                    <small>Controlled by Left Hand position</small>
+                </div>
+            </section>
+
+            <section class="controls-group">
+                <h3>Export</h3>
+                <button id="record-btn" class="primary-btn">
+                    <span class="btn-icon">⏺</span>
+                    Capture 3s Loop
+                </button>
+                <div id="export-status"></div>
+            </section>
+
+            <footer>
+                <p>Created by Antigravity</p>
+            </footer>
+        </aside>
+
+        <!-- Loading Screen -->
+        <div id="loading-overlay">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Initializing MediaPipe Vision...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
